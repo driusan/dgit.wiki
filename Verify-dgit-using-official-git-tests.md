@@ -97,3 +97,44 @@ Here is a copy of the filtered log.
 # failed 31 among 31 test(s)
 # failed 44 among 46 test(s)
 ```
+
+These are the unrecognized git commands from the tests:
+
+```
+Unknown git command aliasedinit.
+Unknown git command am.
+Unknown git command archive.
+Unknown git command check-attr.
+Unknown git command check-ignore.
+Unknown git command credential-cache.
+Unknown git command credential.
+Unknown git command for-each-ref.
+Unknown git command help.
+Unknown git command ls-remote.
+Unknown git command mv.
+Unknown git command reflog.
+Unknown git command revisions.
+Unknown git command rm.
+Unknown git command script.
+Unknown git command sh-i18n.
+Unknown git command show.
+Unknown git command stripspace.
+Unknown git command submodule.
+Unknown git command tag.
+Unknown git command var.
+Unknown git command worktree.
+```
+
+Here are some flags that are missing or have discrepancies:
+
+```
+git --bare init <somerepo> # Note the --bare is before the init subcommand
+git init --shared=...
+git init --separate-git-dir
+git -c key=value # Override a config value only for the length of this command
+git diff --cached # Diff the index
+git diff --exit-code
+git diff-tree -M
+git ls-files --eol
+git hash-object --no-filters
+```
