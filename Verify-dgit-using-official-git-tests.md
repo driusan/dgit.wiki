@@ -6,4 +6,6 @@ It is possible to use the official git tests to verify dgit both in terms of cor
 * Go install github.com/driusan/dgit
 * Make a symbolic link from $GOPATH/bin/dgit to $GIT/git (ln -s $GOPATH/bin/dgit $GIT/git)
 * Chdir into $GIT/t
-* make
+* make t0000-basic.sh
+
+Note that each .sh file in the directory is a set of test cases. You can run individual ones by running make <file.sh> or all of them by just running make.
