@@ -136,5 +136,6 @@ git diff --cached # Diff the index
 git diff --exit-code
 git diff-tree -M
 git ls-files --eol
+git ls-files -X
 git hash-object --no-filters
 ```
