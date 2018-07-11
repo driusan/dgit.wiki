@@ -26,6 +26,48 @@ make -i t0*.sh 2>&1 | grep -E '^not ok|^ok'
 
 As of July 2018, the git test suite was run on the t0*.sh scripts, which cover much of the core git functionality. The results were that dgit hanged three times (bugs have already been raised for these), passed 675 tests and failed 2060 tests. The themes for many of the failures are the hangs, broken dgit config functionality, missing subcommands (e.g. check-ignore, tag, archive) and missing crlf mapping functionality. 
 
+Here is a list of commands that were touched in the tests but not yet implemented:
+
+```
+Unknown git command aliasedinit.
+Unknown git command am.
+Unknown git command archive.
+Unknown git command check-attr.
+Unknown git command check-ignore.
+Unknown git command credential-cache.
+Unknown git command credential.
+Unknown git command for-each-ref.
+Unknown git command help.
+Unknown git command ls-remote.
+Unknown git command mv.
+Unknown git command reflog.
+Unknown git command revisions.
+Unknown git command rm.
+Unknown git command script.
+Unknown git command sh-i18n.
+Unknown git command show.
+Unknown git command stripspace.
+Unknown git command submodule.
+Unknown git command tag.
+Unknown git command var.
+Unknown git command worktree.
+```
+
+Here are some flags that are missing or have discrepancies:
+
+```
+git --bare init <somerepo> # Note the --bare is before the init subcommand
+git init --shared=...
+git init --separate-git-dir
+git -c key=value # Override a config value only for the length of this command
+git diff --cached # Diff the index
+git diff --exit-code
+git diff-tree -M
+git ls-files --eol
+git ls-files -X
+git hash-object --no-filters
+```
+
 Here is a copy of the filtered log.
 
 ```
@@ -2765,19 +2807,4 @@ not ok 4 - missing reflog object alone fails fsck, even with extension set
 not ok 5 - missing ref object, but promised, passes fsck
 not ok 6 - missing object, but promised, passes fsck
 not ok 7 - missing CLI object, but promised, passes fsck
-```
-
-Here are some flags that are missing or have discrepancies:
-
-```
-git --bare init <somerepo> # Note the --bare is before the init subcommand
-git init --shared=...
-git init --separate-git-dir
-git -c key=value # Override a config value only for the length of this command
-git diff --cached # Diff the index
-git diff --exit-code
-git diff-tree -M
-git ls-files --eol
-git ls-files -X
-git hash-object --no-filters
 ```
