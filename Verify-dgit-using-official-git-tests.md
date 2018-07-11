@@ -16,11 +16,13 @@ $GIT/git init "$@"
 
 Note that each .sh file in the directory is a set of test cases. You can run individual ones by running make <file.sh> or all of them by just running make.
 
-Many of the tests are going to fail. The output can be very noisy. Here is a command that will run all of the zero-level test suites and show only the pass/fail with a small description of the test.
+Many of the tests are going to fail for now. The output can be very noisy. Here is a command that will run all of the zero-level test suites and show only the pass/fail with a small description of the test.
 
 ```
 make -i t0*.sh 2>&1 | grep -E '^not ok|^ok'
 ```
+
+There are times when dgit hangs running the suites. If you notice that it gets stuck for a long time you can run ```killall dgit``` to free it to run the remainder of the tests.
 
 ## Results
 
