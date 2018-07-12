@@ -31,7 +31,6 @@ As of July 2018, the git test suite was run on the t0*.sh scripts, which cover m
 Here is a list of commands that were touched in the tests but not yet implemented:
 
 ```
-Unknown git command aliasedinit.
 Unknown git command am.
 Unknown git command archive.
 Unknown git command check-attr.
