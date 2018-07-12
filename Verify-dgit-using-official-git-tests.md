@@ -62,7 +62,6 @@ git --bare init <somerepo> # Note the --bare is before the init subcommand
 git init --shared=...
 git init --separate-git-dir
 git -c key=value # Override a config value only for the length of this command
-git diff --cached # Diff the index
 git diff --exit-code
 git diff-tree -M
 git ls-files --eol
