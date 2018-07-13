@@ -26,7 +26,7 @@ There are times when dgit hangs running the suites. If you notice that it gets s
 
 ## Results
 
-As of July 2018, the git test suite was run on the t0*.sh scripts, which cover much of the core git functionality. The results were that dgit hanged three times (bugs have already been raised for these), passed 675 tests and failed 2060 tests. The themes for many of the failures are the hangs, broken dgit config functionality, missing subcommands (e.g. check-ignore, tag, archive) and missing crlf mapping functionality. 
+As of July 2018, the git test suite was run on the t0*.sh scripts, which cover much of the core git functionality. The results were that dgit hanged three times (bugs have already been raised for these), passed 676 tests and failed 2059 tests. The themes for many of the failures is the hang, broken dgit config functionality, missing subcommands (e.g. check-ignore, tag, archive) and missing crlf mapping functionality.
 
 Here is a list of commands that were touched in the tests but not yet implemented:
 
@@ -38,7 +38,6 @@ Unknown git command check-ignore.
 Unknown git command credential-cache.
 Unknown git command credential.
 Unknown git command for-each-ref.
-Unknown git command help.
 Unknown git command ls-remote.
 Unknown git command mv.
 Unknown git command reflog.
