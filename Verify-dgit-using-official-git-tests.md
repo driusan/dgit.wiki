@@ -28,6 +28,8 @@ There are times when dgit hangs running the suites. If you notice that it gets s
 
 As of July 2018, the git test suite was run on the t0*.sh scripts, which cover much of the core git functionality. The results were that dgit hanged three times (bugs have already been raised for these), passed 676 tests and failed 2059 tests. The themes for many of the failures is the hang, broken dgit config functionality, missing subcommands (e.g. check-ignore, tag, archive) and missing crlf mapping functionality.
 
+Note that parts of the git test suite use a separate `test-helper` command built with git to test git internals and don't invoke dgit. These will spuriously report success.
+
 Here is a list of commands that were touched in the tests but not yet implemented:
 
 ```
