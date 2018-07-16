@@ -11,6 +11,7 @@ In order to add a new subcommand, you usually need to take the following steps (
 5. Parse the args using a new flag.Flagset into the struct created in step 4 and call `git.Subcommand`.
 6. Add some test cases for `git.Subcommand`. (Table driven tests are often easiest)
 7. Implement `git.Subcommand` and update `status.txt` with the state of it and git version that you used as a reference.
+8. Add an entry for your new command in the help's list of available subcommands in main.go, under case "help"
 
 Steps 2-5 (the command parsing) is often the longest part and hardest part, so if you're not comfortable enough with git to implement a subcommand, even a PR that just parses the command line with a stub function that returns `fmt.Errorf("Not implemented")` is often helpful.
 
