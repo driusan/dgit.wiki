@@ -1,25 +1,13 @@
 It is possible to use the official git tests to verify dgit both in terms of correctness and completeness. This guide covers how to set up the test environment and run the tests.
 
-* Clone the [git](https://github.com/git/git) repository into a directory $GIT
-* Build it (run make)
-* Delete the git and git-init executables at the top of the repository
-* Create a shell script in place of git-init that just calls 'git init'
-```
-#!/bin/bash
+There is a Unix bash script run-official-tests that will clone the official git repository at the supported version tag (2.8.0 at the time of writing), builds it and runs make with the arguments you provide to the script. For example, to run the basic test suite you can run ```./run-official-tests.sh t0000-basic.sh``` to run just that one suite. If you want to run all suites you can provide no arguments at all and it will go through the hundreds of test suites. If you provide to make the "-i" flag then it will run the specified test suites and not fail on the first error. Note that you can run this script multiple times and it will short-cut much of the setup the second and subsequent times.
 
-$GIT/git init "$@"
-```
-* Go install github.com/driusan/dgit
-* Make a symbolic link from $GOPATH/bin/dgit to $GIT/git (ln -s $GOPATH/bin/dgit $GIT/git)
-* Chdir into $GIT/t
-* make t0000-basic.sh
-
-Note that each .sh file in the directory is a set of test cases. You can run individual ones by running make <file.sh> or all of them by just running make.
+Once you run the script once the test suites can be found in the official-git/t directory. Each script is written as a bash shell script that you can read to discover how they work. Note that make only gives rather limited output. You can get more detailed output from a test suite by executing it directly. There are details in the README in that folder. As a simple example, you can run ```sh ./t0000-basic.sh -v``` to get verbose output. The "-i" and "-d" flags can also be very helpful when trying to track down the cause of test failures.
 
 Many of the tests are going to fail for now. The output can be very noisy. Here is a command that will run all of the zero-level test suites and show only the pass/fail with a small description of the test.
 
 ```
-make -i t0*.sh 2>&1 | grep -E '^not ok|^ok'
+./run-official-tests.sh | grep -E '^not ok|^ok'
 ```
 
 There are times when dgit hangs running the suites. If you notice that it gets stuck for a long time you can run ```killall dgit``` to free it to run the remainder of the tests.
